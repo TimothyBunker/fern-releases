@@ -1,0 +1,55 @@
+name: Fern feedback
+on:
+  issues:
+    types: [opened]
+  release:
+    types: [published]
+
+permissions:
+  issues: write
+
+jobs:
+  match:
+    if: github.event_name == 'issues' && !github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Flag earlier reports with the same signature
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # No checkout. Treat the issue as data. Only the fixed-format signature can enter a search.
+          signature=$(jq -r '.issue.body // ""' "$GITHUB_EVENT_PATH" | grep -Eo 'fern-error-sig:[0-9a-f]{12}\b' | sed -n '1p' || :)
+          [[ "$signature" =~ ^fern-error-sig:[a-f0-9]{12}$ ]] || exit 0
+          number=$(jq -r '.issue.number' "$GITHUB_EVENT_PATH")
+          matches=$(gh api -X GET search/issues -f q="repo:$GITHUB_REPOSITORY is:issue in:body \"$signature\"" \
+            -f sort=created -f order=asc -f per_page=100)
+          if jq -e --arg sig "$signature" --argjson n "$number" \
+            'any(.items[]; .number < $n and ((.body // "") | contains($sig)))' <<< "$matches" >/dev/null; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$number/labels" -f 'labels[]=possible-duplicate' --silent
+          fi
+
+  shipped:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Resolve explicitly listed fixes after publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Require an exact line in the release notes and a maintainer-applied label.
+          jq -r '.release.body // ""' "$GITHUB_EVENT_PATH" | tr -d '\r' |
+          sed -nE 's/^Resolves #([1-9][0-9]{0,8})$/\1/p' | sort -un |
+          while read -r number; do
+            endpoint="repos/$GITHUB_REPOSITORY/issues/$number"
+            issue=$(gh api "$endpoint")
+            if jq -e '.state == "open" and (has("pull_request") | not) and any(.labels[]; .name == "ready-for-release")' \
+              <<< "$issue" >/dev/null; then
+              gh api -X POST "$endpoint/labels" -f 'labels[]=released' --silent
+              gh api -X PATCH "$endpoint" -f state=closed -f state_reason=completed --silent
+              gh api -X DELETE "$endpoint/labels/ready-for-release" --silent
+            fi
+          done

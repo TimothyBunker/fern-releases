@@ -22,11 +22,25 @@ The demo works without a chat account. You can also [download the example files]
 2. Select **Download models**. Fern-LS3 uses 2.89 GB, or 3.03 GB with semantic search. Allow additional space for the application, Python and PyTorch. The GPU runtime can add several gigabytes.
 3. Connect a chat model to ask questions across your sources and write Stories. Fern-LS3 ranks evidence locally. Hosted chat providers receive your prompts and the context included in the conversation. Check cited passages before relying on an answer.
 
-## Updates and feedback
+## Updates
 
 For updates, close Fern and run the next installer from [Releases](https://github.com/TimothyBunker/fern-releases/releases). Automatic updates are off during the beta. Keep projects outside the program folder and back up important work before updating.
 
-[Report a problem](https://github.com/TimothyBunker/fern-releases/issues/new) with the app version, Windows version and steps to reproduce it. Issues are public. Leave out private files, conversations, credentials and logs containing personal information.
+## Send feedback
+
+[Search open and closed issues](https://github.com/TimothyBunker/fern-releases/issues?q=is%3Aissue) first. If a report matches, add anything new to it.
+
+| I want to… | What helps |
+| --- | --- |
+| [Report a bug](https://github.com/TimothyBunker/fern-releases/issues/new?template=01-bug.yml) | The version, what happened and a way to reproduce it |
+| [Propose a fix](https://github.com/TimothyBunker/fern-releases/issues/new?template=02-fix.yml) | A likely cause, a suggested change and how to verify it |
+| [Request a feature](https://github.com/TimothyBunker/fern-releases/issues/new?template=03-feature.yml) | The task you want to do and the result you need |
+
+An agent can [help draft a report](AGENTS.md). **Review it before sharing.** These forms are public. Use sample data and leave out personal details, logs, files, private code and credentials. [Report security concerns privately](https://github.com/TimothyBunker/fern-releases/security/advisories/new).
+
+If Fern opens an inaccessible issue page in beta.10, use the forms above. Subscribe to your issue to follow progress. A maintainer reviews proposals before any code changes.
+
+## Downloads
 
 This repository hosts Windows downloads and notices. GitHub’s automatic source archives contain the files in this repository. To install Fern, choose the **.exe** under **Assets**.
 

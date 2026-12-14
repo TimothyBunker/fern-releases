@@ -1,0 +1,36 @@
+name: Feature request
+description: Explain a task you want Fern to support or make easier.
+title: "[Feature] "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This request will be public.** Use fictional data. Leave out conversations, paths, attachments, account details and credentials.
+        [Search existing requests](https://github.com/TimothyBunker/fern-releases/issues?q=is%3Aissue+label%3Aenhancement) before submitting.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What are you trying to do?
+      description: Describe a concrete task and where you get stuck today.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would success look like?
+      description: Give an example of the expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current workaround
+      description: Optional. What have you tried so far?
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Public review
+      options:
+        - label: I reviewed the title and text, removed private information and want to share this publicly.
+          required: true

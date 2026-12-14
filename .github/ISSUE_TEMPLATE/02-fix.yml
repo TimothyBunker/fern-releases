@@ -1,0 +1,57 @@
+name: Fix proposal
+description: Suggest a specific fix and explain how a maintainer can verify it.
+title: "[Fix] "
+labels: ["fix-proposal", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This proposal will be public.** People and agents can draft proposals. A person should review and submit them.
+        Use a brief explanation and fictional examples. Leave out private code, logs, paths, attachments and credentials.
+        For sensitive bugs, [report privately](https://github.com/TimothyBunker/fern-releases/security/advisories/new).
+  - type: input
+    id: related
+    attributes:
+      label: Related public issue
+      description: Include the number of an existing report if there is one.
+      placeholder: "#123"
+  - type: input
+    id: build
+    attributes:
+      label: Fern version and platform
+      placeholder: "0.2.0-beta.10, Windows 11 x64"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What goes wrong?
+      description: Include the expected behavior and a minimal reproduction with fictional data.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed fix
+      description: Explain the likely cause, the change and any tradeoffs. Mark assumptions clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: How to verify
+      description: What should fail before the fix and pass afterward? Distinguish completed checks from suggestions.
+    validations:
+      required: true
+  - type: input
+    id: signature
+    attributes:
+      label: Fern signature
+      description: Optional. Include the signature from the original report if available.
+  - type: checkboxes
+    id: review
+    attributes:
+      label: Public review
+      options:
+        - label: I reviewed the title and text, removed private information and want to share this publicly.
+          required: true
