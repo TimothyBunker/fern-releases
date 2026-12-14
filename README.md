@@ -2,7 +2,7 @@
 
 A knowledge synthesis harness for Windows. Bring notes, code, datasets and research into one conversation. Follow the relationships on a timeline, open the evidence behind a claim and turn the findings into a Story with citations.
 
-**[Download for Windows x64](https://github.com/TimothyBunker/fern-releases/releases/download/v0.2.0-beta.10/Fern-Setup-0.2.0-beta.10.exe)** · [Release notes and checksum](https://github.com/TimothyBunker/fern-releases/releases/tag/v0.2.0-beta.10) · [Watch the demo](https://coelfern.com/#demo) · [Fern-LS3](https://huggingface.co/BunkerOfficial/Fern-LS3)
+**[Download for Windows x64](https://github.com/TimothyBunker/fern-releases/releases/download/v0.2.0-beta.11/Fern-Setup-0.2.0-beta.11.exe)** · [Release notes and checksum](https://github.com/TimothyBunker/fern-releases/releases/tag/v0.2.0-beta.11) · [Watch the demo](https://coelfern.com/#demo) · [Fern-LS3](https://huggingface.co/BunkerOfficial/Fern-LS3)
 
 ## Try it with Aster Farms
 
@@ -38,7 +38,7 @@ For updates, close Fern and run the next installer from [Releases](https://githu
 
 An agent can [help draft a report](AGENTS.md). **Review it before sharing.** These forms are public. Use sample data and leave out personal details, logs, files, private code and credentials. [Report security concerns privately](https://github.com/TimothyBunker/fern-releases/security/advisories/new).
 
-If Fern opens an inaccessible issue page in beta.10, use the forms above. Subscribe to your issue to follow progress. A maintainer reviews proposals before any code changes.
+In Fern, open **Help → Send feedback** and choose **Save and preview**. Your draft stays on this device. **Submit via GitHub** opens a form for you to review and post. In **Help → My reports**, choose **Already posted? Link the issue** and paste the issue number or URL to check its status. If you’re using an older beta, use the links above.
 
 ## Downloads
 
